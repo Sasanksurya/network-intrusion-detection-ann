@@ -50,8 +50,8 @@ Rather than just a binary "attack / no attack" prediction, this project performs
 
 | Metric | Score |
 |---|---|
-| Overall Test Accuracy | *add your final number here* |
-| Macro F1-Score | *add your final number here* |
+| Overall Test Accuracy | 0.9432  |
+| Macro F1-Score | 0.7856 |
 
 > Note: overall accuracy alone can be misleading on imbalanced data — see the classification report and confusion matrix in the notebook for per-attack-type performance breakdown.
 
