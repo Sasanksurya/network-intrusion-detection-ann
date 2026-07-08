@@ -213,8 +213,17 @@ with tab3:
 
                 n_classes_custom = len(custom_le.classes_)
 
-                num_cols_c = X.select_dtypes(exclude="object").columns
-                cat_cols_c = X.select_dtypes(include="object").columns
+                # FIX: cast pandas Index -> plain Python list.
+                # Newer scikit-learn's ColumnTransformer inspects `.dtype` on the
+                # column-selector object to decide whether the selection is empty
+                # (_is_empty_column_selection). When that selector is a pandas
+                # Index (what `.columns` returns) instead of a list, and it's
+                # empty (e.g. no categorical columns, or no numeric columns in
+                # the uploaded dataset), that dtype inspection crashes with
+                # "arg1 = dtype(arg1).type" TypeError. Plain lists don't hit
+                # that code path, so this avoids the crash entirely.
+                num_cols_c = list(X.select_dtypes(exclude="object").columns)
+                cat_cols_c = list(X.select_dtypes(include="object").columns)
 
                 X_train_c, X_test_c, y_train_c, y_test_c = train_test_split(
                     X, y, test_size=test_size, random_state=21, stratify=y
